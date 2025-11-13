@@ -1,7 +1,7 @@
 library(tidyverse)
 
 setwd("C:/Users/awsmilor/Git/Ward Lab/Fort-Hood-Abundance/Data") #work directory
-setwd("/Users/alexsmilor/Ward Lab/Fort-Hood-Abundance/Data") #personal directory
+#setwd("/Users/alexsmilor/Ward Lab/Fort-Hood-Abundance/Data") #personal directory
 getwd()
 
 #### Read in Data and Perform Preliminary Cleaning and Data Prepatarion ####
@@ -21,7 +21,7 @@ species <- unique(species$BirdCd)
 
 ## For loop for the relative abundance of each species for each point.
 for (i in species) {
-  colname1 <- paste0("rab_",i)
+  colname1 <- paste0(i)
   
   tmp <- counts %>% 
     group_by(PointName,BirdCd) %>% 
@@ -60,7 +60,7 @@ write.csv(relative_abundance_point, file = "relative_abundance_point.csv")
 ################
 ## For loop for the relative abundance of each species for each transect.
 for (i in species) {
-  colname1 <- paste0("rab_",i)
+  colname1 <- paste0(i)
   
   tmp <- counts %>% 
     group_by(TransectName,BirdCd) %>% 
@@ -93,7 +93,7 @@ write.csv(relative_abundance_transect, file = "relative_abundance_transect.csv")
 ################
 ## For loop for the overall relative abundance of each species
 for (i in species) {
-  colname1 <- paste0("rab_",i)
+  colname1 <- paste0(i)
   
   tmp <- counts %>% 
     group_by(ProjectId,BirdCd) %>% 
